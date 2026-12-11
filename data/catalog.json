@@ -1,0 +1,8 @@
+[
+  {"id": "b1", "title": "The Moon Fox", "author": "Lina Haddad", "ages": "3-5", "pages": 24, "formats": ["picture book", "audio"], "themes": ["bedtime", "friendship"]},
+  {"id": "b2", "title": "Rain on the Roof", "author": "Omar Saleh", "ages": "3-5", "pages": 18, "formats": ["picture book"], "themes": ["weather", "family"]},
+  {"id": "b3", "title": "The Lighthouse Keeper", "author": "Nour Kamel", "ages": "6-8", "pages": 48, "formats": ["picture book", "audio"], "themes": ["courage", "the sea"]},
+  {"id": "b4", "title": "A Map of Small Things", "author": "Yara Mansour", "ages": "6-8", "pages": 56, "formats": ["picture book"], "themes": ["curiosity", "nature"]},
+  {"id": "b5", "title": "Secrets of the Old Library", "author": "Karim Fawzy", "ages": "9-12", "pages": 160, "formats": ["chapter book", "audio"], "themes": ["mystery", "friendship"]},
+  {"id": "b6", "title": "The Clockmaker's Apprentice", "author": "Salma Adel", "ages": "9-12", "pages": 192, "formats": ["chapter book"], "themes": ["inventions", "history"]}
+]
