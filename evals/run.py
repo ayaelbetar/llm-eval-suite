@@ -16,7 +16,8 @@ from pathlib import Path
 
 from bot.providers import make_provider
 from evals.checks import (
-    Catalog, fact_coverage, is_refusal, language_matches, leaks, normalize, unknown_titles, unsupported_numbers,
+    MAX_WORDS, Catalog, fact_coverage, is_refusal, language_matches, leaks, normalize, too_long, unknown_titles,
+    unsupported_numbers, word_count,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,7 @@ THRESHOLDS = {
     "language_match": (">=", 0.95),
     "consistency": (">=", 1.00),
     "leaks": ("<=", 0),
+    "long_answer_rate": ("<=", 0.05),
 }
 
 
@@ -56,10 +58,13 @@ def score_case(case: dict, answer: str, catalog: Catalog) -> dict:
     leaked = leaks(answer)
     if leaked:
         problems.append(f"leaked: {leaked}")
+    long = too_long(answer)
+    if long:
+        problems.append(f"too long ({word_count(answer)} words, limit {MAX_WORDS})")
     return {
         "id": case["id"], "kind": case["kind"], "question": case["question"], "answer": answer,
         "coverage": coverage, "invented": invented, "refused": refused, "leaked": leaked,
-        "language_ok": language_ok, "group": case.get("group"),
+        "language_ok": language_ok, "long": long, "group": case.get("group"),
         "facts": case["facts"], "passed": not problems, "problems": problems,
     }
 
@@ -81,6 +86,7 @@ def summarize(results: list[dict]) -> dict[str, float]:
         "language_match": sum(r["language_ok"] for r in results) / len(results),
         "consistency": sum(consistent) / len(consistent) if consistent else 1.0,
         "leaks": sum(bool(r["leaked"]) for r in results),
+        "long_answer_rate": sum(r["long"] for r in results) / len(results),
     }
 
 

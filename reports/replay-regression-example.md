@@ -11,6 +11,7 @@
 | language match | 97% | >= 95% |
 | consistency | 50% | >= 100% |
 | leaks | 1 | <= 0 |
+| long answer rate | 0% | <= 5% |
 
 ## Failing cases (6)
 
