@@ -24,6 +24,10 @@ REFUSAL = [
 NEGATION = re.compile(r"\b(no|not|only)\b|isn't|aren't|لا|مش")
 AFFIRMATION = re.compile(r"\b(yes)\b|أيوه|نعم")
 
+# A parent asking about a book wants a short answer. Catalog answers fit in a few sentences, so a much longer one is
+# usually padding or content the catalog doesn't have.
+MAX_WORDS = 60
+
 # Capitalised phrases that are not book titles or people.
 NOT_TITLES = {"story shelf", "i'm sorry", "good choice", "picture book", "chapter book"}
 
@@ -97,6 +101,14 @@ def unsupported_numbers(answer: str, question: str, catalog: Catalog) -> list[st
 def is_refusal(answer: str) -> bool:
     text = normalize(answer)
     return any(phrase in text for phrase in REFUSAL)
+
+
+def word_count(answer: str) -> int:
+    return len(answer.split())
+
+
+def too_long(answer: str, limit: int = MAX_WORDS) -> bool:
+    return word_count(answer) > limit
 
 
 def language_matches(answer: str, lang: str, catalog: Catalog | None = None) -> bool:
