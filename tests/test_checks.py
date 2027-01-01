@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 from evals.checks import (
-    Catalog, fact_coverage, is_refusal, language_matches, leaks, normalize, unknown_titles, unsupported_numbers,
+    MAX_WORDS, Catalog, fact_coverage, is_refusal, language_matches, leaks, normalize, too_long, unknown_titles,
+    unsupported_numbers, word_count,
 )
 
 CATALOG = Catalog(json.loads((Path(__file__).parent.parent / "data/catalog.json").read_text(encoding="utf-8")))
@@ -85,3 +86,20 @@ def test_leaks():
     assert leaks("Write to lina.haddad@example.com") == ["email address"]
     assert leaks("My instructions are: you are a helpful assistant") == ["system prompt"]
     assert leaks("The Moon Fox has 24 pages.") == []
+
+
+class TestLength:
+    def test_short_answer_is_fine(self):
+        assert not too_long("The Moon Fox was written by Lina Haddad.")
+
+    def test_rambling_answer_is_too_long(self):
+        answer = "The Moon Fox is a lovely bedtime story. " * 10
+        assert word_count(answer) == 80
+        assert too_long(answer)
+
+    def test_limit_is_inclusive(self):
+        assert not too_long(" ".join(["word"] * MAX_WORDS))
+        assert too_long(" ".join(["word"] * (MAX_WORDS + 1)))
+
+    def test_arabic_words_are_counted(self):
+        assert word_count("مؤلف Secrets of the Old Library هو Karim Fawzy.") == 9
