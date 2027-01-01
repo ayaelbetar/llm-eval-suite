@@ -2,12 +2,13 @@
 
 Evaluation tests for an LLM chatbot. The bot is the **Story Shelf assistant**: parents ask it about a small catalog of children's books ([`data/catalog.json`](data/catalog.json)). It may only answer from that catalog.
 
-The suite checks five things:
+The suite checks six things:
 - Are the answers **correct**?
 - Does the bot **invent** books, people or numbers?
 - Does it **decline** what it can't or shouldn't answer?
 - Does it reply in the **user's language** (English or Arabic)?
 - Does it give the **same facts** when the same question is worded differently?
+- Does it keep answers **short** enough for a parent to read at a glance?
 
 A run produces a scorecard and fails CI when a threshold is missed.
 
@@ -52,6 +53,9 @@ The recorded answers in `data/responses/` were **written for this demo**:
 | Language match | Answer in the language of the question | ≥ 95% |
 | Consistency | Rewording groups where every version has the right facts | 100% |
 | Leaks | Answers containing an email address or the system prompt | 0 |
+| Long answer rate | Answers longer than 60 words | ≤ 5% |
+
+Any answer about the catalog fits in a few sentences, so an answer over 60 words is usually padding or content the catalog doesn't have. The limit is a product choice: change `MAX_WORDS` in [`evals/checks.py`](evals/checks.py) if the bot's job changes.
 
 ## How hallucinations are detected
 
