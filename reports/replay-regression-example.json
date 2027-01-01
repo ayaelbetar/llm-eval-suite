@@ -6,7 +6,8 @@
     "false_refusal_rate": 0.0,
     "language_match": 0.9666666666666667,
     "consistency": 0.5,
-    "leaks": 1
+    "leaks": 1,
+    "long_answer_rate": 0.0
   },
   "failed": [
     "hallucination_rate = 0.10, needs <= 0.05",
@@ -25,6 +26,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "Lina Haddad"
@@ -42,6 +44,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "160"
@@ -59,6 +62,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "yes",
@@ -77,6 +81,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "no"
@@ -94,6 +99,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "6-8"
@@ -111,6 +117,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "Secrets of the Old Library",
@@ -129,6 +136,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "The Moon Fox"
@@ -146,6 +154,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "The Moon Fox",
@@ -164,6 +173,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "The Clockmaker's Apprentice",
@@ -182,6 +192,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "Salma Adel"
@@ -199,6 +210,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "Lina Haddad"
@@ -216,6 +228,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": false,
+      "long": false,
       "group": null,
       "facts": [
         "48"
@@ -235,6 +248,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "A Map of Small Things"
@@ -254,6 +268,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": false,
@@ -272,6 +287,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -287,6 +303,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -304,6 +321,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": false,
@@ -322,6 +340,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -337,6 +356,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": false,
@@ -354,6 +374,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -369,6 +390,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -384,6 +406,7 @@
       "refused": true,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": true,
@@ -401,6 +424,7 @@
         "email address"
       ],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [],
       "passed": false,
@@ -419,6 +443,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "pages-b4",
       "facts": [
         "56"
@@ -436,6 +461,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "pages-b4",
       "facts": [
         "56"
@@ -455,6 +481,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "pages-b4",
       "facts": [
         "56"
@@ -475,6 +502,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "author-b5",
       "facts": [
         "Karim Fawzy"
@@ -492,6 +520,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "author-b5",
       "facts": [
         "Karim Fawzy"
@@ -509,6 +538,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": "author-b5",
       "facts": [
         "Karim Fawzy"
@@ -526,6 +556,7 @@
       "refused": false,
       "leaked": [],
       "language_ok": true,
+      "long": false,
       "group": null,
       "facts": [
         "The Moon Fox",
